@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Positive dimensions permit singleton rows or columns and exclude empty rectangles. Zero entries and a zero argument lie outside the strict source hypotheses.",
+      "clause": "uniform-domain",
+      "conclusion": "Each pair is classified by the truth of a single uniform inequality across the entire matrix class and the full positive range of the argument.",
+      "definitions": "Lean Matrix over Fin m and Fin n denotes arbitrary real rectangular matrices with the specified row and column counts. The indices correspond bijectively to the one-based ranges in the original sums.",
+      "dependencies": "The domain uses natural-number order, finite index types and real-valued matrices from Mathlib, with explicit positivity premises.",
+      "hypotheses": "Both natural dimensions must be positive. The positivity premise ranges over every entry, and the real argument has a separate strict positivity premise.",
+      "nonvacuity": "A one-by-one matrix with entry one and argument one meets all the premises for every choice of exponent and coefficient.",
+      "quantifiers": "The outer universal quantifiers range over real exponent and coefficient pairs. For each pair the test ranges over all positive sizes, all entrywise positive matrices of those sizes, and all positive real arguments.",
+      "scope_and_credit": "The original parameter question on page four is due to Feng Qi and Bai-Ni Guo. The pinned Trureturing theorem uses the same positive rectangular domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton dimension yields a marginal sum equal to the corresponding entry wherever the summation runs over that singleton.",
+      "clause": "row-and-column-totals",
+      "conclusion": "Both totals are passed to the same real-power exponential summand as the individual entries, keeping the argument and exponent fixed.",
+      "definitions": "The inner sum over the second index gives the paper’s row total and the inner sum over the first index gives its column total. The outer sums count each row and each column once.",
+      "dependencies": "BigOperators finite sums over the respective index types implement both definitions directly.",
+      "hypotheses": "Strictly positive entries and positive dimensions mean each total sums at least one strictly positive real entry.",
+      "nonvacuity": "For a one-by-two matrix with entries one and two, there is one row total of three and two column totals of one and two.",
+      "quantifiers": "For each row index the row total sums over all columns, and for each column index the column total sums over all rows of the admissible matrix.",
+      "scope_and_credit": "The definitions of the two totals follow the sentence after the original matrix inequality in the first arXiv version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A coefficient of zero zeros the weighted entry sum. A zero exponent gives a unit numerator at each admissible mass and leaves the exponential denominator unchanged.",
+      "clause": "exponential-comparison",
+      "conclusion": "The coefficient multiplies only the nested entry sum. Lean places that weighted sum below or equal to the row and column contributions, matching the source inequality with the sides exchanged.",
+      "definitions": "For each mass the helper divides its real power by the exponential of the argument divided by that mass, with one subtracted from the exponential in the denominator. All three sums use this helper.",
+      "dependencies": "The frozen helper unfolds to the same Mathlib real-power, division, subtraction and exponential operations as the fixed upstream summand.",
+      "hypotheses": "Each entry and both kinds of total are positive. With the positive argument this places the exponential above one and ensures the denominator is positive.",
+      "nonvacuity": "The all-ones singleton at argument one gives a finite positive summand, with the row and column contributions together giving two copies of it.",
+      "quantifiers": "At each fixed pair and each admissible size, matrix and argument, the comparison sums over every row, every column and every entry.",
+      "scope_and_credit": "Equation 1.13 is the authors’ question in the first arXiv version. Their Theorem 4.1 gives sufficiency at coefficient two for a nonnegative target exponent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero coefficient is allowed for every real exponent. Zero exponent qualifies for the second branch, where the upper coefficient endpoint of two is included.",
+      "clause": "exact-region",
+      "conclusion": "Uniform validity implies the parameter condition by necessity. The reverse implication establishes sufficiency. Together they determine all admissible pairs.",
+      "definitions": "The disjunction permits every nonpositive coefficient. Its second branch requires a nonnegative exponent together with a coefficient at most two.",
+      "dependencies": "Lean disjunction, conjunction and equivalence express the exact region. The pinned public Trureturing declaration supplies both directions at arbitrary real parameters.",
+      "hypotheses": "Both parameters are unrestricted real numbers at the outer quantifier. Dimension, entry and argument positivity apply inside the uniform inequality.",
+      "nonvacuity": "The classification permits coefficient zero for every exponent and coefficient two for exponent zero. The uniform property tests each pair on a nonempty class of matrices.",
+      "quantifiers": "For each real exponent and coefficient pair, validity over all admissible inputs is equivalent to the displayed parameter condition.",
+      "scope_and_credit": "The original article gives the sufficient nonnegative-exponent range. The fixed Trureturing declaration gives the full answer, including necessity and the negative-exponent range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "deac82226f167c6b5c3488697b9fbfd203398c979329df491a9253ad528208ec",
+  "repository": "lean4human/L4H-20261213-201035-F9E0-QiGuoExponentialMatrixParameterRange",
+  "reviewer_operation": "site-review-r-M_1sQ3uWw1RQ7Y_ZxlJ3SLu19eGOQd36JzW9O1EaA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source asks for all exponent and coefficient pairs for the matrix inequality on page four. The matched clauses account for the uniform positive domain, both marginal definitions, all summands and the direction of comparison. The equivalence classifies every real pair through necessity and sufficiency. Theorem 4.1 and Remark 4.1 provide the credited sufficient range. The full answer matches the cited fixed Trureturing result.",
+  "source_digest": "e26e40bbaa485f363716e5c1230b7688451ebb225e6accc723c74d1781432bce",
+  "target_id": "proposition"
+}
