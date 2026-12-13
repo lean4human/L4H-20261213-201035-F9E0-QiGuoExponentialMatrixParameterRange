@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "c9c471e554475d2f5e252cc017166b675baae4446d4b7a89f7fc31279f9d087f",
-      "source": {
-        "revision": "0561a5a452bedb47b777c41eee05f561183511d0",
-        "path": "README.md",
-        "sha256": "e26e40bbaa485f363716e5c1230b7688451ebb225e6accc723c74d1781432bce",
-        "authors": [
-          "Feng Qi",
-          "Bai-Ni Guo"
-        ],
-        "locator": "arXiv:2001.02175v1, Section 1, page 4, question at Equation (1.13).",
-        "prior_credit": "Feng Qi and Bai-Ni Guo posed the two-parameter question and established the sufficient range for nonnegative exponents and coefficients at most two in Theorem 4.1 and Remark 4.1. Trureturing gives the complete classification in Lean, including the necessity of both coefficient bounds."
-      },
       "reading": {
         "en": {
           "statement": "Let $\\nu_i$ and $\\tau_j$ be the row and column sums, respectively, of the rectangular matrix $(\\lambda_{ij})$ with $m$ rows and $n$ columns.\n\n$$\\nu_i=\\sum_{j=1}^{n}\\lambda_{ij},\\qquad \\tau_j=\\sum_{i=1}^{m}\\lambda_{ij}.$$\n\nDetermine all real pairs $(\\alpha,\\rho)$ for which the following inequality holds for every pair of positive integers $m,n$, every such matrix with strictly positive real entries, and every real $x>0$.\n\n$$\n\\begin{aligned}\n&\\sum_{i=1}^{m}\\frac{\\nu_i^\\alpha}{e^{x/\\nu_i}-1}\n +\\sum_{j=1}^{n}\\frac{\\tau_j^\\alpha}{e^{x/\\tau_j}-1}\\\\\n&\\qquad\\ge \\rho\\sum_{i=1}^{m}\\sum_{j=1}^{n}\\frac{\\lambda_{ij}^\\alpha}{e^{x/\\lambda_{ij}}-1}.\n\\end{aligned}\n$$\n\nProve that the inequality holds uniformly if and only if\n\n$$\\rho\\le 0\\quad\\lor\\quad(\\alpha\\ge 0\\ \\land\\ \\rho\\le 2).$$",
@@ -36,7 +23,44 @@
           "title": "Qi–Guo 指数矩阵不等式的双参数完整分类",
           "value": "这一分类给出了比较行和、列和处的指数和式与逐项指数和式的最优系数。该界对所有正整数尺寸、所有正矩阵元素及所有正实数自变量统一成立。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The coefficient bounds include their endpoints. An exponent of zero is in the nonnegative branch. Strictly positive dimensions, entries and argument ensure positive masses and denominators.",
+        "correspondence": {
+          "conclusion": "For a fixed pair, the inequality holds uniformly exactly when the coefficient is nonpositive or the exponent is nonnegative and the coefficient is at most two.",
+          "correspondence": "Lean range indices are finite types with the same cardinalities as the paper’s one-based ranges. The real-power summand, both marginal sums, and the nested entry sum match term for term, with the weighted entry sum on the smaller side.",
+          "definitions": "The row total sums across columns and the column total sums across rows. For each positive mass the summand divides its real power by the exponential of the positive argument divided by the mass, with one subtracted from the exponential.",
+          "hypotheses": "The exponent and coefficient are arbitrary real numbers. Both finite dimensions are positive and every matrix entry and the argument are strictly positive reals.",
+          "reviewer": "site-review-r-M_1sQ3uWw1RQ7Y_ZxlJ3SLu19eGOQd36JzW9O1EaA",
+          "scope": "This is the complete two-parameter classification asked in the matrix question. The first arXiv version gives sufficient cases in Theorem 4.1 and Remark 4.1. The full result is credited to the cited fixed Lean declaration.",
+          "source_statement": "Feng Qi and Bai-Ni Guo ask for the largest ranges of the two parameters for the row and column matrix inequality in the second question on page four of the first arXiv version."
+        },
+        "dependencies": "The frozen proposition uses Mathlib finite sums, real powers, exponentials, and order. The cited Trureturing declaration proves the full proposition using the same summand.",
+        "domains": "Lean quantifies the real parameters before the universal tests over positive natural dimensions, positive real entries, and the positive real argument.",
+        "evidence": {
+          "audit_sha256": "9ddfe9bebb33a8903732867bfcc95c59f1174549b1adebd975c5f66cd8ee53ed",
+          "owner_pull_request": 1,
+          "proposal_sha256": "deac82226f167c6b5c3488697b9fbfd203398c979329df491a9253ad528208ec"
+        },
+        "nonvacuity": "The size-one all-ones matrix and a positive argument satisfy the hypotheses. Arbitrarily large positive matrices also lie in the quantified class.",
+        "preparer": "site-publication-0561a5a452bedb47b777c41eee05f561183511d0",
+        "reviewer": "site-review-r-M_1sQ3uWw1RQ7Y_ZxlJ3SLu19eGOQd36JzW9O1EaA",
+        "source_sha256": "e26e40bbaa485f363716e5c1230b7688451ebb225e6accc723c74d1781432bce",
+        "target_digest": "c9c471e554475d2f5e252cc017166b675baae4446d4b7a89f7fc31279f9d087f"
+      },
+      "source": {
+        "authors": [
+          "Feng Qi",
+          "Bai-Ni Guo"
+        ],
+        "locator": "arXiv:2001.02175v1, Section 1, page 4, question at Equation (1.13).",
+        "path": "README.md",
+        "prior_credit": "Feng Qi and Bai-Ni Guo posed the two-parameter question and established the sufficient range for nonnegative exponents and coefficients at most two in Theorem 4.1 and Remark 4.1. Trureturing gives the complete classification in Lean, including the necessity of both coefficient bounds.",
+        "revision": "0561a5a452bedb47b777c41eee05f561183511d0",
+        "sha256": "e26e40bbaa485f363716e5c1230b7688451ebb225e6accc723c74d1781432bce"
+      },
+      "state": "ready",
+      "target_digest": "c9c471e554475d2f5e252cc017166b675baae4446d4b7a89f7fc31279f9d087f"
     }
   }
 }
